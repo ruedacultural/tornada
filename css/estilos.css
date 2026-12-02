@@ -506,3 +506,6 @@ h4{ font-family: var(--f-titulo); font-weight: 700; font-size: 1.15rem; }
 .agotado__gracias p{ margin:0 0 6px; }
 .agotado__gracias footer{ font-weight:700; color:#fff; }
 @media (max-width: 760px){ .agotado__grid{ grid-template-columns: 1fr; } .agotado__flyer{ max-width:420px; margin:0 auto; } }
+
+.agotado__caja p.agotado__contacto{ margin-top:10px; }
+.agotado__contacto a{ display:inline-block; margin-top:4px; background:#fff; color:#B51B35; padding:8px 14px; border-radius:999px; text-decoration:none; }
