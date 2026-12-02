@@ -489,3 +489,20 @@ h4{ font-family: var(--f-titulo); font-weight: 700; font-size: 1.15rem; }
 .con-ultimas .tramo__reloj{ color: #B51B35; font-weight: 800; }
 @keyframes latido{ 0%,100%{ transform: scale(1); } 50%{ transform: scale(1.05); } }
 @media (prefers-reduced-motion: reduce){ .ultimas{ animation: none; } }
+
+/* Sold out */
+.agotado[hidden]{ display:none; }
+.agotado{ background: linear-gradient(160deg,#661315 0%,#3c1747 100%); color:#fff; padding: clamp(36px,6vw,72px) 0; }
+.agotado__grid{ display:grid; grid-template-columns: minmax(0,0.9fr) minmax(0,1.1fr); gap: clamp(20px,4vw,48px); align-items:center; }
+.agotado__flyer{ width:100%; height:auto; border-radius:16px; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+.agotado .kicker{ color:#FFB3BF; }
+.agotado h2{ color:#fff; margin: 4px 0 18px; }
+.agotado__caja{ background: rgba(255,255,255,.1); border-radius:14px; padding:14px 18px; margin-bottom:12px; }
+.agotado__caja h3{ margin:0 0 6px; font-size:1.05rem; color:#fff; }
+.agotado__caja p{ margin:0; color:#F3E6FA; line-height:1.5; }
+.agotado__caja--puerta{ background:#B51B35; }
+.agotado__caja--puerta p{ color:#fff; }
+.agotado__gracias{ margin:18px 0 0; padding:0 0 0 16px; border-left:3px solid #F5B82E; color:#F3E6FA; font-style:normal; }
+.agotado__gracias p{ margin:0 0 6px; }
+.agotado__gracias footer{ font-weight:700; color:#fff; }
+@media (max-width: 760px){ .agotado__grid{ grid-template-columns: 1fr; } .agotado__flyer{ max-width:420px; margin:0 auto; } }

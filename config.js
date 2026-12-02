@@ -89,13 +89,13 @@ window.TORNADA = {
   },
 
   /* Ponlo en true si se acaba el aforo: oculta el formulario y muestra "Agotado" */
-  agotado: false,
+  agotado: true,
 
   /* Muestra el aviso rojo "¡Últimas entradas!" en la página */
-  ultimasEntradas: true,
+  ultimasEntradas: false,
 
   /* true = no muestra el formulario de Airtable: la compra es solo por WhatsApp */
-  soloWhatsapp: true,
+  soloWhatsapp: false,
 
   /* ---------- Pago ---------- */
   pago: {

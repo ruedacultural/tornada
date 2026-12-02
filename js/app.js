@@ -171,7 +171,7 @@
     ultimas(ev);
     barra(ev);
     estadoCompra(ev, ref);
-    prepararWhatsApp(ref, ev.estado === 'agotado' ? '. ¿Hay lista de espera?' : (ev.estado === 'puerta' ? '. ¿Todavía hay entradas en puerta?' : (C.soloWhatsapp && ev.estado === 'online' ? ' (hoy, ' + soles(ev.tramo.precio) + ')' : '')));
+    prepararWhatsApp(ref, ev.estado === 'agotado' ? '. ¿Todavía hay entradas en puerta?' : (ev.estado === 'puerta' ? '. ¿Todavía hay entradas en puerta?' : (C.soloWhatsapp && ev.estado === 'online' ? ' (hoy, ' + soles(ev.tramo.precio) + ')' : '')));
     copiarNumero();
     qr();
     musica();
@@ -260,7 +260,7 @@
       caja.hidden = false;
     } else if (ev.estado === 'agotado') {
       etq.textContent = 'Entradas agotadas';
-      reloj.textContent = '';
+      reloj.textContent = 'Últimas ubicaciones solo en puerta';
       caja.hidden = false;
     } else if (ev.estado === 'antes') {
       etq.textContent = 'La venta empieza el ' + diaLargo(D(C.tramos[0].inicio));
@@ -296,7 +296,7 @@
     var mensajes = {
       antes: 'La venta online empieza el <b>' + diaLargo(D(C.tramos[0].inicio)) + ' de ' + mesDe(D(C.tramos[0].inicio)) + '</b>. Vuelve pronto.',
       puerta: '<b>La venta online cerró.</b> Hoy puedes comprar tu entrada en la puerta del Jazz Zone a ' + soles(ev.tramo ? ev.tramo.precio : '') + ', sujeto a disponibilidad. Puertas 8:00 p. m.',
-      agotado: '<b>Entradas agotadas.</b> Escríbenos por WhatsApp para entrar a la lista de espera.',
+      agotado: '<b>Entradas agotadas.</b> Hoy hay venta <b>solo en puerta</b> para las últimas ubicaciones, desde las 7:30 p. m. y hasta agotar, a ' + soles(40) + '. Si ya tienes tu entrada, tu QR está en tu correo.',
       terminado: '<b>Gracias por ser parte de Tornada.</b> Síguenos en Instagram para enterarte de lo que viene.'
     };
     if (ev.estado === 'online' && C.soloWhatsapp) {
@@ -313,6 +313,13 @@
       abierta.hidden = true;
       cerrada.innerHTML = mensajes[ev.estado] || '';
       cerrada.hidden = false;
+      if (ev.estado === 'agotado') {
+        $$('.alternativa').forEach(function (x) { x.hidden = true; });
+        $$('[data-compra]').forEach(function (a) { a.textContent = 'Info para asistentes'; a.setAttribute('href', '#agotado'); });
+        var h2 = $('#comprar h2'); if (h2) h2.textContent = 'Entradas agotadas';
+        var ag = $('#agotado'); if (ag) ag.hidden = false;
+        $$('p.ultimas').forEach(function (x) { x.textContent = '¡Sold out! Gracias'; x.hidden = false; });
+      }
       if (ev.estado === 'terminado') {
         $$('.alternativa').forEach(function (x) { x.hidden = true; });
         $$('[data-compra]').forEach(function (a) { a.textContent = 'Ver más'; });
@@ -357,7 +364,8 @@
     } else if (ev.estado === 'puerta') {
       p.textContent = 'Hoy en puerta ' + soles(ev.tramo.precio);
     } else if (ev.estado === 'agotado') {
-      p.textContent = 'Agotado';
+      p.textContent = 'Sold out';
+      var sb = $('#barra-sub'); if (sb) sb.textContent = 'Últimas ubicaciones solo en puerta';
     } else if (ev.estado === 'terminado') {
       $('#barra').hidden = true;
     }
