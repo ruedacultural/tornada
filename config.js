@@ -94,6 +94,9 @@ window.TORNADA = {
   /* Muestra el aviso rojo "¡Últimas entradas!" en la página */
   ultimasEntradas: true,
 
+  /* true = no muestra el formulario de Airtable: la compra es solo por WhatsApp */
+  soloWhatsapp: true,
+
   /* ---------- Pago ---------- */
   pago: {
     numero: "983545543",          // se muestra como 983 545 543
@@ -104,7 +107,7 @@ window.TORNADA = {
 
   /* ---------- WhatsApp (alternativa al formulario) ---------- */
   whatsapp: {
-    numero: "[NÚMERO WHATSAPP]",  // con código de país, sin + ni espacios: "51999888777"
+    numero: "51983545543",        // con código de país, sin + ni espacios
     mensaje: "Hola, quiero comprar entradas para Tornada",
     agregarReferencia: true       // agrega "(de parte de …)" si el enlace trae ?v=
   },

@@ -171,7 +171,7 @@
     ultimas(ev);
     barra(ev);
     estadoCompra(ev, ref);
-    prepararWhatsApp(ref, ev.estado === 'agotado' ? '. ¿Hay lista de espera?' : (ev.estado === 'puerta' ? '. ¿Todavía hay entradas en puerta?' : ''));
+    prepararWhatsApp(ref, ev.estado === 'agotado' ? '. ¿Hay lista de espera?' : (ev.estado === 'puerta' ? '. ¿Todavía hay entradas en puerta?' : (C.soloWhatsapp && ev.estado === 'online' ? ' (hoy, ' + soles(ev.tramo.precio) + ')' : '')));
     copiarNumero();
     qr();
     musica();
@@ -243,7 +243,7 @@
       var f = D(t.fin);
       var esHoy = f.toDateString() === ahora().toDateString();
       etq.textContent = esHoy
-        ? 'Venta online hasta hoy ' + hora(f) + ' · ' + soles(t.precio)
+        ? (C.soloWhatsapp ? 'Venta por WhatsApp hasta hoy ' : 'Venta online hasta hoy ') + hora(f) + ' · ' + soles(t.precio)
         : t.nombre + ' a ' + soles(t.precio) + ' hasta el ' + diaLargo(f) + (mesDe(f) !== mesDe(ahora()) ? ' de ' + mesDe(f) : '');
       caja.hidden = false;
       var tick = function () {
@@ -299,6 +299,16 @@
       agotado: '<b>Entradas agotadas.</b> Escríbenos por WhatsApp para entrar a la lista de espera.',
       terminado: '<b>Gracias por ser parte de Tornada.</b> Síguenos en Instagram para enterarte de lo que viene.'
     };
+    if (ev.estado === 'online' && C.soloWhatsapp) {
+      abierta.hidden = true;
+      cerrada.innerHTML = '<b>Quedan las últimas entradas.</b> Hoy la compra es solo por WhatsApp: escríbenos, ' +
+        'paga ' + soles(ev.tramo.precio) + ' por entrada por ' + C.pago.metodos + ' al <b>' + numeroBonito(C.pago.numero) +
+        '</b> (' + C.pago.titular + ') y te enviamos tu entrada con QR.';
+      cerrada.hidden = false;
+      var alt = $('.alternativa p'); if (alt) alt.textContent = 'Separa tu entrada ahora:';
+      var h2 = $('#comprar h2'); if (h2) h2.textContent = 'Compra por WhatsApp';
+      return;
+    }
     if (ev.estado !== 'online') {
       abierta.hidden = true;
       cerrada.innerHTML = mensajes[ev.estado] || '';
