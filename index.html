@@ -87,6 +87,7 @@
       <div><dt>Lugar</dt><dd>Jazz Zone, Miraflores</dd></div>
     </dl>
 
+    <p class="ultimas" data-ultimas hidden>¡Últimas entradas!</p>
     <div class="tramo" id="tramo-aviso" hidden>
       <span class="tramo__etiqueta" id="tramo-etiqueta"></span>
       <span class="tramo__reloj" id="tramo-reloj" aria-live="off"></span>
@@ -116,13 +117,19 @@
     <p class="kicker">Cómo comprar</p>
     <h2>Tres pasos y estás dentro</h2>
 
+    <div class="ultimas-banner" data-ultimas hidden>
+      <strong>¡Últimas entradas!</strong>
+      <span>La venta online cierra hoy a las 7:30&nbsp;p.&nbsp;m.</span>
+      <span class="ultimas-banner__reloj" data-cuenta>--:--:--</span>
+    </div>
+
     <div id="venta-cerrada" class="aviso-venta" hidden></div>
 
     <div id="venta-abierta">
       <ol class="pasos">
         <li>
           <h3>Paga por <span data-cfg="pago.metodos">Yape o Plin</span></h3>
-          <p>Al <strong class="num-pago" data-cfg="pago.numeroFormato">983 545 543</strong>, a nombre de <strong data-cfg="pago.titular">Gabriel Ramos</strong>. El monto es el precio de tu entrada por la cantidad (promo: 2 entradas por S/ 60). Guarda la captura.</p>
+          <p>Al <strong class="num-pago" data-cfg="pago.numeroFormato">983 545 543</strong>, a nombre de <strong data-cfg="pago.titular">Gabriel Ramos</strong>. El monto es el precio de tu entrada por la cantidad (hoy, S/&nbsp;40 por entrada). Guarda la captura.</p>
           <div class="pago">
             <button type="button" class="btn btn--copiar" id="copiar-numero">
               <span class="copiar__txt">Copiar número</span>
@@ -348,6 +355,7 @@
 <div class="barra" id="barra">
   <div class="barra__info">
     <b id="barra-precio">Desde S/ 25</b>
+    <span class="barra__ultimas" data-ultimas hidden>¡Últimas entradas! · cierra en <span data-cuenta>--:--:--</span></span>
     <span id="barra-sub">Mié 2 dic · Jazz Zone</span>
   </div>
   <a class="btn btn--compra btn--chico" href="#comprar" data-compra>Comprar</a>

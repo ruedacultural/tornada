@@ -467,3 +467,25 @@ h4{ font-family: var(--f-titulo); font-weight: 700; font-size: 1.15rem; }
 .gracias__tornada{ margin-top: 26px; font-size: .95rem; color: var(--lila); text-align: center; }
 .gracias__volver{ display: inline-block; margin-top: 10px; color: #fff; font-weight: 700; }
 .gracias .pie{ padding-top: 46px; }
+
+/* Últimas entradas (rojo) */
+.ultimas{
+  display: inline-block; margin: 0 auto 10px; padding: 6px 16px; border-radius: 999px;
+  background: #B51B35; color: #fff; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+  font-size: .9rem; animation: latido 1.6s ease-in-out infinite;
+}
+.ultimas[hidden], .ultimas-banner[hidden], .barra__ultimas[hidden]{ display: none; }
+.ultimas-banner{
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px;
+  margin: 0 0 22px; padding: 14px 18px; border-radius: 14px;
+  background: #B51B35; color: #fff; text-align: center; box-shadow: var(--sombra);
+}
+.ultimas-banner strong{ font-size: 1.15rem; text-transform: uppercase; letter-spacing: .04em; }
+.ultimas-banner__reloj{
+  font-variant-numeric: tabular-nums; font-weight: 800; font-size: 1.35rem;
+  background: rgba(255,255,255,.16); padding: 2px 12px; border-radius: 8px;
+}
+.barra__ultimas{ display: block; color: #FF8A9A; font-weight: 700; font-variant-numeric: tabular-nums; }
+.con-ultimas .tramo__reloj{ color: #B51B35; font-weight: 800; }
+@keyframes latido{ 0%,100%{ transform: scale(1); } 50%{ transform: scale(1.05); } }
+@media (prefers-reduced-motion: reduce){ .ultimas{ animation: none; } }

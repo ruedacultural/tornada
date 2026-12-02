@@ -168,6 +168,7 @@
 
     pintarPrecios(now, ev);
     avisoTramo(ev);
+    ultimas(ev);
     barra(ev);
     estadoCompra(ev, ref);
     prepararWhatsApp(ref, ev.estado === 'agotado' ? '. ¿Hay lista de espera?' : (ev.estado === 'puerta' ? '. ¿Todavía hay entradas en puerta?' : ''));
@@ -240,15 +241,19 @@
     if (ev.estado === 'online') {
       var t = ev.tramo;
       var f = D(t.fin);
-      etq.textContent = t.nombre + ' a ' + soles(t.precio) + ' hasta el ' + diaLargo(f) + (mesDe(f) !== mesDe(ahora()) ? ' de ' + mesDe(f) : '');
+      var esHoy = f.toDateString() === ahora().toDateString();
+      etq.textContent = esHoy
+        ? 'Venta online hasta hoy ' + hora(f) + ' · ' + soles(t.precio)
+        : t.nombre + ' a ' + soles(t.precio) + ' hasta el ' + diaLargo(f) + (mesDe(f) !== mesDe(ahora()) ? ' de ' + mesDe(f) : '');
       caja.hidden = false;
       var tick = function () {
         var ms = D(t.fin) - ahora();
         if (ms <= 0) { location.reload(); return; }
-        reloj.textContent = 'Cierra en ' + restante(ms);
+        reloj.textContent = (esHoy ? 'Cierra en ' + reloj3(ms) : 'Cierra en ' + restante(ms));
+        $$('[data-cuenta]').forEach(function (x) { x.textContent = reloj3(ms); });
       };
       tick();
-      setInterval(tick, 30000);
+      setInterval(tick, esHoy ? 1000 : 30000);
     } else if (ev.estado === 'puerta') {
       etq.textContent = 'Hoy: entradas en puerta a ' + soles(ev.tramo.precio);
       reloj.textContent = 'Sujeto a disponibilidad';
@@ -261,6 +266,21 @@
       etq.textContent = 'La venta empieza el ' + diaLargo(D(C.tramos[0].inicio));
       caja.hidden = false;
     }
+  }
+  function reloj3(ms) {
+    var s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return p(h) + ':' + p(m) + ':' + p(x);
+  }
+  function hora(d) {
+    var h = d.getHours(), m = d.getMinutes(), ap = h >= 12 ? 'p. m.' : 'a. m.';
+    h = h % 12 || 12;
+    return h + ':' + (m < 10 ? '0' : '') + m + ' ' + ap;
+  }
+  function ultimas(ev) {
+    if (!C.ultimasEntradas || ev.estado !== 'online') return;
+    $$('[data-ultimas]').forEach(function (x) { x.hidden = false; });
+    document.documentElement.classList.add('con-ultimas');
   }
   function restante(ms) {
     var min = Math.floor(ms / 60000);
@@ -321,7 +341,9 @@
     if (ev.estado === 'online') {
       p.textContent = ev.tramo.nombre + ' ' + soles(ev.tramo.precio);
       var prom = (C.promos || []).filter(function (x) { var n = ahora(); return n >= D(x.inicio) && n <= D(x.fin); })[0];
-      s.textContent = (prom ? prom.cantidad + ' x ' + soles(prom.precio) : 'Estudiantes ' + soles(C.estudiante.precio)) + ' · Mié 2 dic';
+      var estOk = ahora() <= D(C.estudiante.fin);
+      s.textContent = prom ? prom.cantidad + ' x ' + soles(prom.precio) + ' · Mié 2 dic'
+        : (estOk ? 'Estudiantes ' + soles(C.estudiante.precio) + ' · Mié 2 dic' : 'Hoy · Jazz Zone · 8:00 p. m.');
     } else if (ev.estado === 'puerta') {
       p.textContent = 'Hoy en puerta ' + soles(ev.tramo.precio);
     } else if (ev.estado === 'agotado') {

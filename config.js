@@ -47,13 +47,22 @@ window.TORNADA = {
       opcionAirtable: "Preventa"
     },
     {
+      id: "hoy",
+      nombre: "Último día",
+      precio: 40,
+      inicio: "2026-12-02T00:00:00-05:00",
+      fin:    "2026-12-02T19:30:00-05:00",
+      online: true,
+      opcionAirtable: "Puerta"
+    },
+    {
       id: "puerta",
       nombre: "Puerta",
       precio: 40,
-      inicio: "2026-12-02T00:00:00-05:00",
+      inicio: "2026-12-02T19:30:01-05:00",
       fin:    "2026-12-02T22:00:00-05:00",
       online: false,
-      nota: "El 2 de diciembre, sujeto a disponibilidad"
+      nota: "Hoy desde las 7:30 p. m., sujeto a disponibilidad"
     }
   ],
 
@@ -81,6 +90,9 @@ window.TORNADA = {
 
   /* Ponlo en true si se acaba el aforo: oculta el formulario y muestra "Agotado" */
   agotado: false,
+
+  /* Muestra el aviso rojo "¡Últimas entradas!" en la página */
+  ultimasEntradas: true,
 
   /* ---------- Pago ---------- */
   pago: {
